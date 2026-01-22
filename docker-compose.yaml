@@ -1,0 +1,12 @@
+services:
+  ui:
+    build: .
+    command: streamlit run ui/app.py --server.port=8080 --server.address=0.0.0.0
+    ports:
+      - "8501:8080"
+    env_file: .env
+
+  worker:
+    build: .
+    command: python main.py
+    env_file: .env
